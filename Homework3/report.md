@@ -72,6 +72,8 @@
 | Evaluate(T x) (代入求值) | $O(1)$ | 僅宣告累加變數 ``ans`` 與兩個迭代器 ``Here``、``End``。 |
 | operator>> (輸入) | $O(n)$ | 先清空舊串列，再依序為讀入的 $n$ 個非零項配置 $n$ 個節點。 |
 | operator<< (輸出) | $O(1)$ |僅使用兩個迭代器 ``Here``、``End`` 與布林旗標 ``first`` |
+
+---
 #### 效能量測
 取用下圖執行結果的量測:
 <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/50a32dee-0e72-4078-bbd0-563866aa5314" />
@@ -93,7 +95,7 @@ GPU使用率,CPU使用率，處理序記憶體如下圖:
 $ g++ Polynomial.cpp -std=c++17 -o Polynomial.exe
 $ .\Polynomial.exe
 ```
-
+---
 ##### 結論與心得
 - 此程式輸入多載運算子(``operator>>``),不可判別輸入格式為 3x^2+2x+1 ,如果需要判別此種輸入需引入函式庫``string``與``sstream``來幫助我們重新改寫輸入多載運算子。
 
