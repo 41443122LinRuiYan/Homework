@@ -109,7 +109,7 @@ $ .\Polynomial.exe
 
 
 
-#### 申論及開發報告
+#### 開發報告
 **一.類別 Polynomial 函式的開發細節**
 
 1. **函式 void NewTerm(const float theCoeff, const int theExp);**
