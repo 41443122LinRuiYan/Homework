@@ -2,7 +2,6 @@
 作業三
 
 #### 解題說明
-#### 圖一:
 <img width="514" height="736" alt="image" src="https://github.com/user-attachments/assets/e6e3eabd-9135-4f21-ba17-1d5e3de7ac59" />
 
 1. 開發一個 C++ 類別 **Polynomial** ，用來表示並操作整數係數的單變數多項式（請使用帶有標頭節點的環狀鏈結串列）。多項式的每一項都將以一個節點來表示。
