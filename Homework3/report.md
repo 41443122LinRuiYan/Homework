@@ -24,6 +24,9 @@
 ---
 #### 程式實作
 以下為主要程式碼:
+<details>
+<summary>點擊展開查看完整程式碼 (PolynomialCircularList.cpp)</summary>
+
 ```cpp
 #include<iostream>
 #include<cstdlib>
