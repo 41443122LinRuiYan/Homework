@@ -20,7 +20,7 @@
    - 使用先前製作的迭代器類別。
    - 在裡面實作 **可用空間串列** 也就是增加成員函式 **GetNode()** 、 **RetNode()**。
      
-5. 運用先前製作的類別實作 **Polynomial** ,運算子多載的改寫邏輯與 **Homework2** 的實作
+5. 運用先前製作的類別實作 **Polynomial** ,運算子多載的改寫邏輯與 **Homework2** 的成員函式實作
    邏輯相同。
 
 #### 程式實作
@@ -218,7 +218,8 @@ int main(void) {
 ```
 
 #### 效能分析
-| 函式名稱 | 時間複雜度 | 空間複雜度 |
+1. 環狀鏈結串列
+   | 函式名稱 | 時間複雜度 | 空間複雜度 |
 | --- | --- | --- |
 | NewTerm | 空間足夠時 $O(1)$/最差 $O(m)$ | 一般 $O(1)$/擴充時 $O(m)$ |
 | Add | $O(m+n)$ 跟 terms, b.terms 有關 | $O(m+n)$ |
@@ -226,6 +227,7 @@ int main(void) {
 | Eval | $O(m)$ 單迴圈 | $O(1)$:回傳的c值 |
 | operator>> | $O(m)$ 單迴圈 | $O(m)$:有幾項就多大 |
 | operator<< | $O(m)$ 單迴圈  | $O(1)$:回傳的 output |
+
 #### 效能量測
 取用下圖執行結果的量測:
 <img width="1115" height="628" alt="image" src="https://github.com/user-attachments/assets/b3451632-7f20-4771-b81f-fb3322b1c19b" />
