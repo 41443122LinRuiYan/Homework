@@ -73,7 +73,7 @@
 | operator<< (輸出) | $O(1)$ |僅使用兩個迭代器 ``Here``、``End`` 與布林旗標 ``first`` |
 #### 效能量測
 取用下圖執行結果的量測:
-<img width="1115" height="628" alt="image" src="https://github.com/user-attachments/assets/b3451632-7f20-4771-b81f-fb3322b1c19b" />
+<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/50a32dee-0e72-4078-bbd0-563866aa5314" />
 GPU使用量如下圖:
 <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a902d15d-ae9c-4642-8357-97a6928728c1" />
 GPU使用率,CPU使用率，處理序記憶體如下圖:
