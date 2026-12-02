@@ -387,6 +387,8 @@ int main(void) {
 }
 ```
 
+</details>
+
 #### 效能分析
 1. 環狀鏈結串列( **Chain** )
 
