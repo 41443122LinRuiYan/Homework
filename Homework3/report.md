@@ -75,11 +75,11 @@
 取用下圖執行結果的量測:
 <img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/50a32dee-0e72-4078-bbd0-563866aa5314" />
 GPU使用量如下圖:
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a902d15d-ae9c-4642-8357-97a6928728c1" />
+<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/56f6c315-faf5-4ad5-839d-7375ed4d9d42" />
 GPU使用率,CPU使用率，處理序記憶體如下圖:
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/a65ce028-d6e7-4252-9a7c-65ca5f5c2619" />
+<img width="1859" height="278" alt="image" src="https://github.com/user-attachments/assets/46a7f937-03d7-4fa4-a99e-c4708346e396" />
 畫面格時間(FPS)如下圖:
-<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/b07360f1-19b3-4d74-917f-2768edbe5897" />
+<img width="1858" height="292" alt="image" src="https://github.com/user-attachments/assets/35f74c5c-352b-40a5-92c7-ee4f790d85a9" />
 
 #### 測試與驗證
 ##### 測試案例
