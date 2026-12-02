@@ -352,6 +352,4 @@ int main(void) {
 	cin >> x;
 	cout << "A(" << x << ") = " << A.Evaluate(x) << endl;
 	cout << "B(" << x << ") = " << B.Evaluate(x) << endl;
-
-	return 0;
 }
