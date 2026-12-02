@@ -105,7 +105,8 @@ $ .\Polynomial.exe
   讓程式碼邏輯更直覺易讀的同時，也成功封裝並隱藏鏈結串列的指標操作細節，提升程式的安全性與模組化程度。
 
 - *多項式格式有可能跑出多筆相同次方相加的形式例圖如下*
-- <img width="1115" height="628" alt="image" src="https://github.com/user-attachments/assets/ef233561-7a66-4c04-81de-8a303f91cbcc" />
+<img width="1914" height="1076" alt="image" src="https://github.com/user-attachments/assets/17388f11-a2ec-4a71-839a-ff5e8b83ac30" />
+
 
 
 #### 申論及開發報告
