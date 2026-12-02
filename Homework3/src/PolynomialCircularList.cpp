@@ -32,7 +32,6 @@ public:
 		}
 	}
 	ChainNode<T>* GetNode();//Available Lists (加分項) 參考課本4-30頁
-	void RetNode(ChainNode<T>*& x);
 	iterator Begin() const { return header->link; }//鍊的頭
 	iterator End() const { return header; }//鍊的尾
 
@@ -53,15 +52,6 @@ ChainNode<T>* Chain<T>::GetNode() {
 	}
 	else x = new ChainNode<T>;
 	return x;
-}
-template<class T>
-void Chain<T>::RetNode(ChainNode<T>*& x) {
-	//釋放x所指向的節點
-	x->link = av;
-	av = x;
-	x = nullptr;
-	//如果只寫 ChainNode<T>* x（傳值），外面呼叫端的那個指標變數仍然指著剛被丟進av的節點
-	//加上& 變成 ChainNode<T>*& x（傳參考）後，外面傳進來的那個指標變數也會同步被設為nullptr
 }
 
 template<class T>
@@ -309,74 +299,59 @@ public:
 	}
 };
 int main(void) {
+	cout << "=== 環狀鏈結串列多項式 (Circular Linked List Polynomial) 功能展示 ===" << endl;
+	cout << "輸入格式：先輸入項數 n，接著依序輸入 n 組「係數 指數」（指數請由大到小輸入）" << endl << endl;
+
+	// (a) 輸入運算子 operator>> 與 (b) 輸出運算子 operator<<
 	Polynomial<double> A, B;
-	int choice;
-
-	cout << "=== 環狀鏈結串列多項式===" << endl;
-	cout << "輸入格式：先輸入項數 n，接著依序輸入 n 組係數與指數（指數請由大到小輸入）" << endl;
-
-	cout << "請輸入多項式 A-> "<<endl;
+	cout << "(a) 輸入運算子 >> 測試" << endl;
+	cout << "請輸入多項式 A -> " << endl;
 	cin >> A;
-	cout << "請輸入多項式 B-> "<<endl;
+	cout << "請輸入多項式 B -> " << endl;
 	cin >> B;
 
-	while (true) {
-		cout << "\n----------------------------------------" << endl;
-		cout << "目前多項式：" << endl;
-		cout << "A(x) = " << A << endl;
-		cout << "B(x) = " << B << endl;
-		cout << "----------------------------------------" << endl;
-		cout << "1. 重新輸入多項式 A 與 B" << endl;
-		cout << "2. A + B" << endl;
-		cout << "3. A - B" << endl;
-		cout << "4. A * B" << endl;
-		cout << "5. 代入 x 計算 A(x) 與 B(x) 之值" << endl;
-		cout << "6. 測試複製建構子與指派運算子 (驗證 Available List 回收)" << endl;
-		cout << "0. 結束程式" << endl;
-		cout << "請選擇功能 (0-6): ";
-		cin >> choice;
+	cout << "\n(b) 輸出運算子 << 測試" << endl;
+	cout << "A(x) = " << A << endl;
+	cout << "B(x) = " << B << endl;
 
-		if (choice == 0) {
-			cout << "程式結束。" << endl;
-			break;
-		}
+	// (c) 複製建構子 Copy Constructor
+	cout << "\n(c) 複製建構子 Polynomial(const Polynomial&) 測試" << endl;
+	Polynomial<double> C(A); // 以 A 初始化 C（深拷貝）
+	cout << "建立 C(A) 後，C(x) = " << C << endl;
 
-		switch (choice) {
-		case 1:
-			cout << "請輸入多項式 A: ";
-			cin >> A;
-			cout << "請輸入多項式 B: ";
-			cin >> B;
-			break;
-		case 2:
-			cout << "A + B = " << (A + B) << endl;
-			break;
-		case 3:
-			cout << "A - B = " << (A - B) << endl;
-			break;
-		case 4:
-			cout << "A * B = " << (A * B) << endl;
-			break;
-		case 5: {
-			double x;
-			cout << "請輸入 x 的數值: ";
-			cin >> x;
-			cout << "A(" << x << ") = " << A.Evaluate(x) << endl;
-			cout << "B(" << x << ") = " << B.Evaluate(x) << endl;
-			break;
-		}
-		case 6: {
-			Polynomial<double> C(A); // 觸發複製建構子
-			cout << "複製建構子 C(A): C(x) = " << C << endl;
-			C = B;                   // 觸發 operator=（將舊節點歸還 av 並複製 B）
-			cout << "執行 C = B 後: C(x) = " << C << endl;
-			break;                   // 離開區塊時 C 自動解構，將節點歸還至 av
-		}
-		default:
-			cout << "無效的選項，請重新輸入！" << endl;
-			break;
-		}
+	// (d) 指派運算子 operator= 與 (e) 解構子 ~Polynomial() / Available List 回收
+	cout << "\n(d) 指派運算子 = 與 (e) Available List 回收測試" << endl;
+	C = B; // 先將 C 原本的節點歸還給 av，再複製 B
+	cout << "執行 C = B 後，C(x) = " << C << endl;
+	C = C; // 測試自我指派保護 (this != &b)
+	cout << " C = C 後，C(x) = " << C << endl;
+
+	{
+		// 建立局部變數 D，離開此大括號區塊時會自動觸發 ~Polynomial() 將所有節點歸還給 av
+		Polynomial<double> D = A;
+		cout << "建立局部多項式 D(x) = " << D << "（離開區塊將自動解構並歸還節點至 av）" << endl;
 	}
+
+	// (f) 加法運算子 operator+
+	cout << "\n(f) 多項式加法 + 測試" << endl;
+	cout << "A + B = " << (A + B) << endl;
+
+	// (g) 減法運算子 operator-
+	cout << "\n(g) 多項式減法 - 測試" << endl;
+	cout << "A - B = " << (A - B) << endl;
+	cout << "A - A = " << (A - A) << "  (驗證所有項抵消後正確顯示為零多項式 0)" << endl;
+
+	// (h) 乘法運算子 operator*
+	cout << "\n(h) 多項式乘法 * 測試" << endl;
+	cout << "A * B = " << (A * B) << endl;
+
+	// (i) 代入求值 Evaluate(x)
+	cout << "\n(i) 多項式代入求值 Evaluate(x) 測試" << endl;
+	double x;
+	cout << "請輸入要代入的數值 x: ";
+	cin >> x;
+	cout << "A(" << x << ") = " << A.Evaluate(x) << endl;
+	cout << "B(" << x << ") = " << B.Evaluate(x) << endl;
 
 	return 0;
 }
