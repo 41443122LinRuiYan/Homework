@@ -87,8 +87,8 @@ GPU使用率,CPU使用率，處理序記憶體如下圖:
 
 ##### 編譯與執行指令
 ```shell
-$ g++ Polynomial.cpp -std=c++17 -o Polynomial.exe
-$ .\Polynomial.exe
+g++ -std=c++17 -O2 PolynomialCircularList.cpp -o PolynomialCircularList
+./PolynomialCircularList
 ```
 
 ##### 結論與心得
