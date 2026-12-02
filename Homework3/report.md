@@ -1,15 +1,16 @@
 ### 41443122 林睿彥
-作業二
+作業三
 
 #### 解題說明
 #### 圖一:
-![image alt](https://github.com/41443122LinRuiYan/Homework/blob/3febce75d2697e21e7ec01b39c00d6766687233a/Homework2/%E5%9C%96%E7%89%87%E4%B8%80.png)
+<img width="514" height="736" alt="image" src="https://github.com/user-attachments/assets/e6e3eabd-9135-4f21-ba17-1d5e3de7ac59" />
 
-#### 圖二:
-![image alt](https://github.com/41443122LinRuiYan/Homework/blob/3febce75d2697e21e7ec01b39c00d6766687233a/Homework2/%E5%9C%96%E7%89%87%E4%BA%8C.png)
+1. 開發一個 C++ 類別 Polynomial，用來表示並操作整數係數的單變數多項式（請使用帶有標頭節點的環狀鏈結串列）。多項式的每一項都將以一個節點來表示。
+   因此，此系統中的每個節點將包含coef（係數)、exp（指數）、link（指向下一節點的指標）三個資料成員。
+2. 每個多項式都必須表示為一個帶有標頭節點（header node）的環狀串列（circular list）。為了能有效率地刪除多項式，我們需要使用可用空間串列（available-space list）以及課本第 4.5 節中所描述的相關函式。
+   單變數多項式的外部表示法（即用於輸入或輸出的格式）假設為一連串的整數序列，形式如下：$n, c_1, e_1, c_2, e_2, c_3, e_3, \dots, c_n, e_n$，其中 $e_i$ 代表指數，$c_i$ 代表係數；$n$ 則給出該多項式的項數。
+   各個指數皆依嚴格遞減順序排列——即 $e_1 > e_2 > \cdots > e_n$。
 
-1. 實作多項式(Polynomial) 類別,其抽象資料型別(ADT)和私有資料成員分別如圖1和圖2所示。
-2. 撰寫 C++ 函式來輸入和輸出表示為圖2的多項式。你的函式應該多載(overload) **<<** 和 **>>** 運算子。
 
 ##### 解題策略:
 1. 函式實作順序:**NewTerm**(擴增空間大小)>**Add**(多項式相加)>**Mulit**(多項式相乘),而**Eval**(帶值進多項式運算)先做或者後做皆可。
