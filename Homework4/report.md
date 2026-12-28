@@ -48,7 +48,7 @@
 GPU使用量如下圖:
 <img width="1411" height="1075" alt="image" src="https://github.com/user-attachments/assets/2732732f-a96b-427b-858f-796acdcda3ba" />
 GPU使用率,CPU使用率，處理序記憶體如下圖:
-<img width="1859" height="278" alt="image" src="https://github.com/user-attachments/assets/46a7f937-03d7-4fa4-a99e-c4708346e396" />
+<img width="1867" height="283" alt="image" src="https://github.com/user-attachments/assets/f2f3e5a6-c2de-4cd3-8d08-7ede194af11c" />
 畫面格時間(FPS)如下圖:
 <img width="1858" height="292" alt="image" src="https://github.com/user-attachments/assets/35f74c5c-352b-40a5-92c7-ee4f790d85a9" />
 
