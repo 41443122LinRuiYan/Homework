@@ -102,9 +102,9 @@ struct Triple { int row, col, value; };
 ---
 ### 5. 多載運算子: 
 - 輸入 `operator>>`：
--    1.先讀入矩陣維度 s.row、s.col 與非零項數 s.value，取 $p = \max(s.\text{row}, s.\text{col})$ 建立總標頭與 p 個列/行表頭節點。
--    2.逐筆讀取結構`Triple`並判斷換列時機（t.row > currentRow），以 last->right 串進列串列，同時透過 head[t.col]->next 串進行串列。
--    3.最後關閉最後一列與所有行串列，並將 head[0..p-1] 與 matrix.headnode 串成環狀表頭鏈後釋放暫存指標陣列 head。
+  - 1.先讀入矩陣維度 s.row、s.col 與非零項數 s.value，取 $p = \max(s.\text{row}, s.\text{col})$ 建立總標頭與 p 個列/行表頭節點。
+  - 2.逐筆讀取結構`Triple`並判斷換列時機（t.row > currentRow），以 last->right 串進列串列，同時透過 head[t.col]->next 串進行串列。
+  - 3.最後關閉最後一列與所有行串列，並將 head[0..p-1] 與 matrix.headnode 串成環狀表頭鏈後釋放暫存指標陣列 head。
   
 - 輸出 `operator<<`：
 -    1.若 `headnode == nullptr` 則輸出 (`空稀疏矩陣`)。
