@@ -55,13 +55,14 @@ GPU使用率,CPU使用率，處理序記憶體如下圖:
 #### 測試與驗證
 ##### 測試案例
 ##### 小黑窗
-<img width="1115" height="628" alt="image" src="https://github.com/user-attachments/assets/859781a2-755f-4226-9ab6-4b967ec6cfa3" />
+<img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/8f9f566a-33b8-42a9-9e3b-a626041ff8ed" />
+
 
 
 ##### 編譯與執行指令
 ```shell
-$ g++ Polynomial.cpp -std=c++17 -o Polynomial.exe
-$ .\Polynomial.exe
+$ g++ Matrix.cpp -std=c++17 -o Matrix.exe
+$ .\Matrix.exe
 ```
 ---
 ##### 結論與心得
