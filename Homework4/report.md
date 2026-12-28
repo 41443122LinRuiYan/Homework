@@ -44,7 +44,7 @@
 ---
 #### 效能量測
 取用下圖執行結果的量測:
-<img width="1919" height="1079" alt="image" src="https://github.com/user-attachments/assets/50a32dee-0e72-4078-bbd0-563866aa5314" />
+<img width="1115" height="628" alt="image" src="https://github.com/user-attachments/assets/7ae9e5e7-e821-4478-bce3-63e247d96173" />
 GPU使用量如下圖:
 <img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/56f6c315-faf5-4ad5-839d-7375ed4d9d42" />
 GPU使用率,CPU使用率，處理序記憶體如下圖:
