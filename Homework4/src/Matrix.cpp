@@ -1,14 +1,14 @@
-#include <cstdlib>
+ï»¿#include <cstdlib>
 #include <algorithm>
 #include <iostream>
 using namespace std;
 
 struct Triple { int row, col, value; };
-class Matrix;//¦V«e«Å§i
+class Matrix;//å‘å‰å®£å‘Š
 class MatrixNode {
 	friend class Matrix;
-	friend istream& operator>>(istream&, Matrix&);//input¦h¸ü¹Bºâ¤l
-	friend ostream& operator<<(ostream&, const Matrix&);//output¦h¸ü¹Bºâ¤l
+	friend istream& operator>>(istream&, Matrix&);//inputå¤šè¼‰é‹ç®—å­
+	friend ostream& operator<<(ostream&, const Matrix&);//outputå¤šè¼‰é‹ç®—å­
 private:
 	MatrixNode *down, *right;
 	bool head;
@@ -22,24 +22,24 @@ private:
 MatrixNode::MatrixNode(bool b, Triple* t) 
 {
 	head = b;
-	if (b) { right = down = next = this; }//¦C/¦æªº¼ĞÀY¸`ÂI
-	else triple = *t;// ¼ĞÀY¸`ÂI¦ê¦Cªº¤¸¯À¸`ÂI©Î¼ĞÀY¸`ÂI
+	if (b) { right = down = next = this; }//åˆ—/è¡Œçš„æ¨™é ­ç¯€é»
+	else triple = *t;// æ¨™é ­ç¯€é»ä¸²åˆ—çš„å…ƒç´ ç¯€é»æˆ–æ¨™é ­ç¯€é»
 }
 
 
 
 
 class Matrix {
-	friend istream& operator>>(istream&, Matrix&);//input¦h¸ü¹Bºâ¤l
-	friend ostream& operator<<(ostream&, const Matrix&);//output¦h¸ü¹Bºâ¤l
+	friend istream& operator>>(istream&, Matrix&);//inputå¤šè¼‰é‹ç®—å­
+	friend ostream& operator<<(ostream&, const Matrix&);//outputå¤šè¼‰é‹ç®—å­
 private:
 	static MatrixNode* av;
 	MatrixNode* headnode;
 	void Copy(const Matrix& a);
 	Matrix AddorSub(const Matrix& b, int sign)const;
 public:
-	Matrix():headnode(nullptr) {}//¹w³]«Øºc¤l
-	Matrix(const Matrix& a);//½Æ»s«Øºc¤l
+	Matrix():headnode(nullptr) {}//é è¨­å»ºæ§‹å­
+	Matrix(const Matrix& a);//è¤‡è£½å»ºæ§‹å­
 	Matrix& operator=(const Matrix& b);
 	Matrix operator+(const Matrix& b) const;
 	Matrix operator-(const Matrix& b) const;
@@ -50,17 +50,17 @@ public:
 
 MatrixNode* Matrix::av = nullptr;
 Matrix::~Matrix() {
-//¦^¶Ç©Ò¦³¸`ÂI¦Üav¦ê¦C¡C³o­Ó¦ê¦C¬O¥ÑrightÄæ¦ìÃìµ²°_¨ÓªºÃì¡C
-//av ÀRºAÅÜ¼Æ¬O¤@­Ó«ü¦Vav¦ê¦C²Ä¤@­Ó¸`ÂIÅÜ¼Æ¡C
+//å›å‚³æ‰€æœ‰ç¯€é»è‡³avä¸²åˆ—ã€‚é€™å€‹ä¸²åˆ—æ˜¯ç”±rightæ¬„ä½éˆçµèµ·ä¾†çš„éˆã€‚
+//av éœæ…‹è®Šæ•¸æ˜¯ä¸€å€‹æŒ‡å‘avä¸²åˆ—ç¬¬ä¸€å€‹ç¯€é»è®Šæ•¸ã€‚
 	if (!headnode) return;
 	MatrixNode* x = headnode->right;
 	headnode->right = av; 
-	av = headnode;//¦^¶Çheadnode
-	while (x != headnode) {//¤@¦C¤@¦C²M°£
+	av = headnode;//å›å‚³headnode
+	while (x != headnode) {//ä¸€åˆ—ä¸€åˆ—æ¸…é™¤
 		MatrixNode* y = x->right;
 		x->right = av;
 		av = y;
-		x = x->next;//«ü¨ì¤U¤@¦C
+		x = x->next;//æŒ‡åˆ°ä¸‹ä¸€åˆ—
 	}
 	headnode = 0;
 }
@@ -73,19 +73,19 @@ void Matrix::Copy(const Matrix& b) {
 	Triple s = b.headnode->triple;
 	int p = max(s.row, s.col);
 
-	//«Ø¥ßÁ`¼ĞÀY¸`ÂI
+	//å»ºç«‹ç¸½æ¨™é ­ç¯€é»
 	headnode = new MatrixNode(false, &s);
 	if (p == 0) {
 		headnode->right = headnode;
 		return;
 	}
-	//«Ø¥ß©Ò¦³¦C©Î¦æªº¼ĞÀY¸`ÂI
+	//å»ºç«‹æ‰€æœ‰åˆ—æˆ–è¡Œçš„æ¨™é ­ç¯€é»
 	MatrixNode** head = new MatrixNode * [p];
 	for (int i = 0; i < p; i++) {
 		head[i] = new MatrixNode(true, nullptr);
 	}
 
-	//³v¦C¨«³Xb,±N¨C­Ó«D¹s¸`ÂI½Æ»s¨Ã¦P®É¦ê¶i¦C¦ê¦C»P¦æ¦ê¦C
+	//é€åˆ—èµ°è¨ªb,å°‡æ¯å€‹éé›¶ç¯€é»è¤‡è£½ä¸¦åŒæ™‚ä¸²é€²åˆ—ä¸²åˆ—èˆ‡è¡Œä¸²åˆ—
 	int currentRow = 0;
 	MatrixNode* last = head[0];
 	MatrixNode* bRowHead = b.headnode->right;
@@ -99,7 +99,7 @@ void Matrix::Copy(const Matrix& b) {
 				currentRow = t.row;
 				last = head[currentRow];
 			}
-			//«Ø¥ß·s¸`ÂI¡A¨Ã¦ê¶i¥Ø«e³o¤@¦C»P¹ïÀ³ªº¦æ
+			//å»ºç«‹æ–°ç¯€é»ï¼Œä¸¦ä¸²é€²ç›®å‰é€™ä¸€åˆ—èˆ‡å°æ‡‰çš„è¡Œ
 			last = last->right = new MatrixNode(false, &t);
 			head[t.col]->next = head[t.col]->next->down = last;
 
@@ -108,7 +108,7 @@ void Matrix::Copy(const Matrix& b) {
 		bRowHead = bRowHead->next;
 	}
 
-	// Ãö±¼³Ì«á¤@¦C¡B©Ò¦³¦æ¦ê¦C¡A¨Ã§âªíÀY¸`ÂI¦ê¦¨Àôª¬
+	// é—œæ‰æœ€å¾Œä¸€åˆ—ã€æ‰€æœ‰è¡Œä¸²åˆ—ï¼Œä¸¦æŠŠè¡¨é ­ç¯€é»ä¸²æˆç’°ç‹€
 	last->right = head[currentRow];
 	for (int i = 0; i < s.col; i++) {
 		head[i]->next->down = head[i];
@@ -124,11 +124,11 @@ void Matrix::Copy(const Matrix& b) {
 Matrix::Matrix(const Matrix& a) :headnode(nullptr) {
 	Copy(a);
 }
-Matrix Matrix::AddorSub(const Matrix& b, int sign)const {// §â¥[´îªk¦@¥ÎÅŞ¿è¼g¤@°_ AddOrSub¡]sign = 1 ¬°¥[¡A-1 ¬°´î¡^
+Matrix Matrix::AddorSub(const Matrix& b, int sign)const {// æŠŠåŠ æ¸›æ³•å…±ç”¨é‚è¼¯å¯«ä¸€èµ· AddOrSubï¼ˆsign = 1 ç‚ºåŠ ï¼Œ-1 ç‚ºæ¸›ï¼‰
 	Matrix res;
 	if (!headnode || !b.headnode) return res;
 	if (headnode->triple.row != b.headnode->triple.row || headnode->triple.col != b.headnode->triple.col) {
-		throw"°}¦C¤j¤p¤£²Å\n";
+		throw"é™£åˆ—å¤§å°ä¸ç¬¦\n";
 	}
 
 	int rows = headnode->triple.row, cols = headnode->triple.col;
@@ -144,70 +144,70 @@ Matrix Matrix::AddorSub(const Matrix& b, int sign)const {// §â¥[´îªk¦@¥ÎÅŞ¿è¼g¤@
 	MatrixNode* aRow = headnode->right, * bRow = b.headnode->right;
 
 	for (int r = 0; r < rows; r++) {
-		MatrixNode* last = head[r];// µ²ªG¯x°}ªº²Ä r ¦C¥Ø«eªº³Ì«á¤@­Ó¸`ÂI
+		MatrixNode* last = head[r];// çµæœçŸ©é™£çš„ç¬¬ r åˆ—ç›®å‰çš„æœ€å¾Œä¸€å€‹ç¯€é»
 		MatrixNode* a = aRow->right, * b = bRow->right;
 
-		//¥u­n a ©Î b ÁÙ¦³ªF¦è´NÄ~Äò¶](¤£¥Î¤À¤T­Ówhile °j°é)
+		//åªè¦ a æˆ– b é‚„æœ‰æ±è¥¿å°±ç¹¼çºŒè·‘(ä¸ç”¨åˆ†ä¸‰å€‹while è¿´åœˆ)
 		while (a != aRow || b != bRow) {
 			int col, val;
-			//§â¤w¸g¨«§¹ªº¦æ¸¹·í§@cols(¤ñaCol©ÎbCol³£¤j)
+			//æŠŠå·²ç¶“èµ°å®Œçš„è¡Œè™Ÿç•¶ä½œcols(æ¯”aColæˆ–bColéƒ½å¤§)
 			int aCol = (a != aRow) ? a->triple.col : cols;
 			int bCol = (b != bRow) ? b->triple.col : cols;
 
-			if (aCol < bCol) {//¦pªGA¯x°}¦æ¤p©óB¯x°}
+			if (aCol < bCol) {//å¦‚æœAçŸ©é™£è¡Œå°æ–¼BçŸ©é™£
 				col = aCol;
 				val = a->triple.value;
 				a = a->right;
 			}
-			else if (aCol > bCol) {//¦pªGA¯x°}¦æ¤p©óB¯x°}
+			else if (aCol > bCol) {//å¦‚æœAçŸ©é™£è¡Œå°æ–¼BçŸ©é™£
 				col = bCol;
 				val = sign * b->triple.value;
 				b = b->right;
 			}
-			else {//¦pªG¦ì¸m³£¤@¼Ë
+			else {//å¦‚æœä½ç½®éƒ½ä¸€æ¨£
 				col = aCol;
 				val = a->triple.value + sign * b->triple.value;
 				a = a->right;
 				b = b->right;
 			}
 
-			if (val != 0) {//¦pªG¬°«D¹s¤¸¯À
+			if (val != 0) {//å¦‚æœç‚ºéé›¶å…ƒç´ 
 				Triple t = { r,col,val };
 				last = last->right = new MatrixNode(false, &t);
 				/*
-				1.«Ø¥X·s¸`ÂI¡C
+				1.å»ºå‡ºæ–°ç¯€é»ã€‚
 
-				2.Åı¥Ø«e²Ä r ¦Cªº³Ì«á¤@­Ó¸`ÂI last->right «ü¦V³o­Ó·s¸`ÂI¡C
+				2.è®“ç›®å‰ç¬¬ r åˆ—çš„æœ€å¾Œä¸€å€‹ç¯€é» last->right æŒ‡å‘é€™å€‹æ–°ç¯€é»ã€‚
 
-				3.§ó·s last «ü¦V³o­Ó·s¸`ÂI¡C
+				3.æ›´æ–° last æŒ‡å‘é€™å€‹æ–°ç¯€é»ã€‚
 				*/
 				head[col]->next = head[col]->next->down = last;
-				total++;//²Ö­p¹ê»Ú·s¼W¤F´X­Ó«D¹s¶µ¡C
+				total++;//ç´¯è¨ˆå¯¦éš›æ–°å¢äº†å¹¾å€‹éé›¶é …ã€‚
 			}
 		}
-		//§â last->right ±µ¦^ head[r]¡A§Î¦¨Àôª¬¦C¦ê¦C¡C
+		//æŠŠ last->right æ¥å› head[r]ï¼Œå½¢æˆç’°ç‹€åˆ—ä¸²åˆ—ã€‚
 		last->right = head[r];
-		//²¾°Ê¨ì¤U¤@¦CªºªíÀY¡C
+		//ç§»å‹•åˆ°ä¸‹ä¸€åˆ—çš„è¡¨é ­ã€‚
 		aRow = aRow->next;
 		bRow = bRow->next;
 	}
-	//Ãö³¬©Ò¦³¦æ¦ê¦C¡A¨Ã§âªíÀY¸`ÂI¦ê¦¨Àôª¬
+	//é—œé–‰æ‰€æœ‰è¡Œä¸²åˆ—ï¼Œä¸¦æŠŠè¡¨é ­ç¯€é»ä¸²æˆç’°ç‹€
 	for (int i = 0; i < cols; i++) head[i]->next->down = head[i];
 	for (int i = 0; i < p - 1; i++) head[i]->next = head[i + 1];
 	head[p - 1]->next = res.headnode;
 	res.headnode->right = head[0];
-	res.headnode->triple.value = total;//§ó·sÁ`«D¹s¶µ¼Æ
+	res.headnode->triple.value = total;//æ›´æ–°ç¸½éé›¶é …æ•¸
 
 	delete[] head;
 	return res;
 }
 
-// (i) µ}²¨¯x°}Âà¸m¡G«Ø¥ß¨Ã¦^¶Ç *this ªºÂà¸m¯x°}
+// (i) ç¨€ç–çŸ©é™£è½‰ç½®ï¼šå»ºç«‹ä¸¦å›å‚³ *this çš„è½‰ç½®çŸ©é™£
 Matrix Matrix::Transpose() const {
 	Matrix res;
 	if (!headnode) return res;
 
-	// 1. Âà¸m«áºû«×¤¬´«¡G­ì¥»ªº rows ÅÜ cols¡Acols ÅÜ rows¡A«D¹s¶µ¼Æ¤£ÅÜ
+	// 1. è½‰ç½®å¾Œç¶­åº¦äº’æ›ï¼šåŸæœ¬çš„ rows è®Š colsï¼Œcols è®Š rowsï¼Œéé›¶é …æ•¸ä¸è®Š
 	Triple s = { headnode->triple.col, headnode->triple.row, headnode->triple.value };
 	int p = max(s.row, s.col);
 
@@ -217,34 +217,34 @@ Matrix Matrix::Transpose() const {
 		return res;
 	}
 
-	// 2. «Ø¥ß©Ò¦³¦C/¦æªºªíÀY¸`ÂI
+	// 2. å»ºç«‹æ‰€æœ‰åˆ—/è¡Œçš„è¡¨é ­ç¯€é»
 	MatrixNode** head = new MatrixNode * [p];
 	for (int i = 0; i < p; i++) {
 		head[i] = new MatrixNode(true, nullptr);
 	}
 
-	// 3. ³v¡u¦æ¡v¨«³X *this¡]§Q¥Î­ì¥»ªº down «ü¼Ğ¡^¡A´N¯àª½±µ¨Ì§Ç«Ø¥ß res ªº¨C¤@¡u¦C¡v
+	// 3. é€ã€Œè¡Œã€èµ°è¨ª *thisï¼ˆåˆ©ç”¨åŸæœ¬çš„ down æŒ‡æ¨™ï¼‰ï¼Œå°±èƒ½ç›´æ¥ä¾åºå»ºç«‹ res çš„æ¯ä¸€ã€Œåˆ—ã€
 	MatrixNode* aColHead = headnode->right;
 	for (int c = 0; c < headnode->triple.col; c++) {
-		MatrixNode* last = head[c]; // res ªº²Ä c ¦C¡]§Y­ì¥»ªº²Ä c ¦æ¡^¥Ø«eªº³Ì«á¤@­Ó¸`ÂI
+		MatrixNode* last = head[c]; // res çš„ç¬¬ c åˆ—ï¼ˆå³åŸæœ¬çš„ç¬¬ c è¡Œï¼‰ç›®å‰çš„æœ€å¾Œä¸€å€‹ç¯€é»
 		MatrixNode* aCurr = aColHead->down;
 
 		while (aCurr != aColHead) {
-			// ¦æ¦C¤¬´«¡G(row, col, value) -> (col, row, value)
+			// è¡Œåˆ—äº’æ›ï¼š(row, col, value) -> (col, row, value)
 			Triple t = { aCurr->triple.col, aCurr->triple.row, aCurr->triple.value };
 
-			// «Ø¥ß·s¸`ÂI¡A¦P®É¦ê¶i res ªº¦C¦ê¦C»P¦æ¦ê¦C
+			// å»ºç«‹æ–°ç¯€é»ï¼ŒåŒæ™‚ä¸²é€² res çš„åˆ—ä¸²åˆ—èˆ‡è¡Œä¸²åˆ—
 			last = last->right = new MatrixNode(false, &t);
 			head[t.col]->next = head[t.col]->next->down = last;
 
 			aCurr = aCurr->down;
 		}
 
-		last->right = head[c];     // Ãö³¬ res ªº²Ä c ¦C
-		aColHead = aColHead->next; // ²¾¨ì *this ªº¤U¤@¦æªíÀY
+		last->right = head[c];     // é—œé–‰ res çš„ç¬¬ c åˆ—
+		aColHead = aColHead->next; // ç§»åˆ° *this çš„ä¸‹ä¸€è¡Œè¡¨é ­
 	}
 
-	// 4. Ãö³¬©Ò¦³¦æ¦ê¦C¡A¨Ã§âªíÀY¸`ÂI¦ê¦¨Àôª¬
+	// 4. é—œé–‰æ‰€æœ‰è¡Œä¸²åˆ—ï¼Œä¸¦æŠŠè¡¨é ­ç¯€é»ä¸²æˆç’°ç‹€
 	for (int i = 0; i < s.col; i++) {
 		head[i]->next->down = head[i];
 	}
@@ -258,37 +258,37 @@ Matrix Matrix::Transpose() const {
 	return res;
 }
 
-istream& operator>>(istream& is, Matrix& matrix){//Åª¤J¤@­Ó¯x°}¨Ã¥B«Ø¥ß¥¦ªºÁåµ²ªí¥Üªk
+istream& operator>>(istream& is, Matrix& matrix){//è®€å…¥ä¸€å€‹çŸ©é™£ä¸¦ä¸”å»ºç«‹å®ƒçš„éŠçµè¡¨ç¤ºæ³•
 	Triple s;
-	is >> s.row >> s.col >> s.value;//¯x°}ºû«×
-	int p = max(s.row, s.col);//«Ø¥ß¼ĞÀY¸`ÂI¦ê¦Cªº¼ĞÀY¸`ÂI
+	is >> s.row >> s.col >> s.value;//çŸ©é™£ç¶­åº¦
+	int p = max(s.row, s.col);//å»ºç«‹æ¨™é ­ç¯€é»ä¸²åˆ—çš„æ¨™é ­ç¯€é»
 	matrix.headnode = new MatrixNode(false, &s);
-	if (p == 0) { matrix.headnode->right = matrix.headnode; return is;}//¦Ü¤Ö¦³¤@­Ó¦æ©Î¦C
+	if (p == 0) { matrix.headnode->right = matrix.headnode; return is;}//è‡³å°‘æœ‰ä¸€å€‹è¡Œæˆ–åˆ—
 	MatrixNode** head = new MatrixNode * [p];
 
 	for (int i = 0; i < p; i++) {
 		head[i] = new MatrixNode(true, nullptr);
 	}
 	int currentRow = 0;
-	MatrixNode* last = head[0];//¥Ø«e³o¤@¦Cªº³Ì«á¤@­Ó¸`ÂI
+	MatrixNode* last = head[0];//ç›®å‰é€™ä¸€åˆ—çš„æœ€å¾Œä¸€å€‹ç¯€é»
 	
 	for (int i = 0; i < s.value; i++) {
 		Triple t;
 		is >> t.row >> t.col >> t.value;
-		if (t.row > currentRow) {//Ãö³¬¥Ø«eªº¦C
+		if (t.row > currentRow) {//é—œé–‰ç›®å‰çš„åˆ—
 			last->right = head[currentRow];
 			currentRow = t.row;
 			last = head[currentRow];
-		}//µ²§ôif
-		last = last->right = new MatrixNode(false, &t);//Ãìµ²¤@­Ó·sªº¸`ÂI¨ì¥Ø«eªº¦C
-		head[t.col]->next = head[t.col]->next->down = last;//Ãìµ²¨ì¦æ¦ê¦C
-	}//µ²§ô for °j°é
-	last->right = head[currentRow];//Ãö±¼³Ì«á¤@¦C
+		}//çµæŸif
+		last = last->right = new MatrixNode(false, &t);//éˆçµä¸€å€‹æ–°çš„ç¯€é»åˆ°ç›®å‰çš„åˆ—
+		head[t.col]->next = head[t.col]->next->down = last;//éˆçµåˆ°è¡Œä¸²åˆ—
+	}//çµæŸ for è¿´åœˆ
+	last->right = head[currentRow];//é—œæ‰æœ€å¾Œä¸€åˆ—
 	for (int i = 0; i < s.col; i++) {
-		head[i]->next->down = head[i];//Ãö±¼©Ò¦³ªº¦æ¦ê¦C
+		head[i]->next->down = head[i];//é—œæ‰æ‰€æœ‰çš„è¡Œä¸²åˆ—
 	}
 
-	for (int i = 0; i < p - 1; i++) {//§â¼ĞÀY¸`ÂIÃìµ²¦b¤@°_
+	for (int i = 0; i < p - 1; i++) {//æŠŠæ¨™é ­ç¯€é»éˆçµåœ¨ä¸€èµ·
 		head[i]->next = head[i + 1];
 	}
 	head[p - 1]->next = matrix.headnode;
@@ -299,33 +299,33 @@ istream& operator>>(istream& is, Matrix& matrix){//Åª¤J¤@­Ó¯x°}¨Ã¥B«Ø¥ß¥¦ªºÁåµ²ª
 
 ostream& operator<<(ostream& os, const Matrix& m) {
 	if (!m.headnode) {
-		os << "(ªÅµ}²¨¯x°})\n";
+		os << "(ç©ºç¨€ç–çŸ©é™£)\n";
 		return os;
 	}
 
 	int rows = m.headnode->triple.row;
 	int cols = m.headnode->triple.col;
 
-	// «ü¦V²Ä 0 ¦CªºªíÀY¸`ÂI
+	// æŒ‡å‘ç¬¬ 0 åˆ—çš„è¡¨é ­ç¯€é»
 	MatrixNode* rowHead = m.headnode->right;
 
 	for (int r = 0; r < rows; r++) {
-		// «ü¦V³o¤@¦Cªº²Ä¤@­Ó«D¹s¤¸¯À¡]­Y¸Ó¦C¥ş¬° 0¡Acurr ·|µ¥©ó rowHead¡^
+		// æŒ‡å‘é€™ä¸€åˆ—çš„ç¬¬ä¸€å€‹éé›¶å…ƒç´ ï¼ˆè‹¥è©²åˆ—å…¨ç‚º 0ï¼Œcurr æœƒç­‰æ–¼ rowHeadï¼‰
 		MatrixNode* curr = (rowHead != m.headnode) ? rowHead->right : rowHead;
 		for (int c = 0; c < cols; c++) {
-			// ¦pªGÁÙ¨S¨«¦^ªíÀY¡A¥B³o­Ó¸`ÂIªº¦æ¼Æ­è¦nµ¥©ó c¡A´N¦L¥X¥¦ªº­È¨Ã©¹¥k²¾¤@®æ
+			// å¦‚æœé‚„æ²’èµ°å›è¡¨é ­ï¼Œä¸”é€™å€‹ç¯€é»çš„è¡Œæ•¸å‰›å¥½ç­‰æ–¼ cï¼Œå°±å°å‡ºå®ƒçš„å€¼ä¸¦å¾€å³ç§»ä¸€æ ¼
 			if (curr != rowHead && curr->triple.col == c) {
 				os << "\t" << curr->triple.value;
 				curr = curr->right;
 			}
 			else {
-				// §_«h¥Nªí³o­Ó¦ì¸m¬O 0
+				// å¦å‰‡ä»£è¡¨é€™å€‹ä½ç½®æ˜¯ 0
 				os << "\t" << 0;
 			}
 		}
 		os << "\n";
 
-		// ²¾°Ê¨ì¤U¤@¦CªºªíÀY¸`ÂI
+		// ç§»å‹•åˆ°ä¸‹ä¸€åˆ—çš„è¡¨é ­ç¯€é»
 		if (rowHead != m.headnode) {
 			rowHead = rowHead->next;
 		}
@@ -335,27 +335,27 @@ ostream& operator<<(ostream& os, const Matrix& m) {
 }
 
 Matrix& Matrix::operator=(const Matrix& b) {
-	if (this == &b) return *this;//¨¾¤î¦Û§Ú«ü¬£(a=a)
-	this->~Matrix();//²MªÅ*this ­ì¥»¦³ªºÂÂ¸`ÂI;
+	if (this == &b) return *this;//é˜²æ­¢è‡ªæˆ‘æŒ‡æ´¾(a=a)
+	this->~Matrix();//æ¸…ç©º*this åŸæœ¬æœ‰çš„èˆŠç¯€é»;
 	Copy(b);
 	return *this;
 }
 
-//¥[ªkª½±µ©I¥s sign = 1
+//åŠ æ³•ç›´æ¥å‘¼å« sign = 1
 Matrix Matrix::operator+(const Matrix& b) const {
 	return AddorSub(b, 1);
 }
 
-//´îªkª½±µ©I¥s sign = -1
+//æ¸›æ³•ç›´æ¥å‘¼å« sign = -1
 Matrix Matrix::operator-(const Matrix& b) const {
 	return AddorSub(b, -1);
 }
 
-//µ}²¨¯x°}­¼ªk¡G«e¦C«á¦æ°µ¤º¿n
+//ç¨€ç–çŸ©é™£ä¹˜æ³•ï¼šå‰åˆ—å¾Œè¡Œåšå…§ç©
 Matrix Matrix::operator*(const Matrix& b) const {
 	Matrix res;
 
-	//ªÅ¯x°}»Pºû«×ÀË¬d¡GA ªº¦æ¼Æ (col) ¥²¶·µ¥©ó B ªº¦C¼Æ (row)
+	//ç©ºçŸ©é™£èˆ‡ç¶­åº¦æª¢æŸ¥ï¼šA çš„è¡Œæ•¸ (col) å¿…é ˆç­‰æ–¼ B çš„åˆ—æ•¸ (row)
 	if (!headnode || !b.headnode) return res;
 	int aRows = headnode->triple.row;
 	int aCols = headnode->triple.col;
@@ -363,10 +363,10 @@ Matrix Matrix::operator*(const Matrix& b) const {
 	int bCols = b.headnode->triple.col;
 
 	if (aCols != bRows) {
-		throw "¯x°}ºû«×¤£²Å¡AµLªk¬Û­¼\n";
+		throw "çŸ©é™£ç¶­åº¦ä¸ç¬¦ï¼Œç„¡æ³•ç›¸ä¹˜\n";
 	}
 
-	//ªì©l¤Æµ²ªG¯x°} res¡]ºû«×¬° aRows x bCols¡^
+	//åˆå§‹åŒ–çµæœçŸ©é™£ resï¼ˆç¶­åº¦ç‚º aRows x bColsï¼‰
 	int p = max(aRows, bCols);
 	Triple dim = { aRows, bCols, 0 };
 	res.headnode = new MatrixNode(false, &dim);
@@ -381,18 +381,18 @@ Matrix Matrix::operator*(const Matrix& b) const {
 	int total = 0;
 	MatrixNode* aRow = headnode->right;
 
-	//³v¦C¨«³X A ªº²Ä r ¦C
+	//é€åˆ—èµ°è¨ª A çš„ç¬¬ r åˆ—
 	for (int r = 0; r < aRows; r++) {
 		MatrixNode* last = head[r];
-		MatrixNode* bCol = b.headnode->right; // ª`·N¡GB ªºªíÀY¦ê¦C¦P®É¤]¬O¡u¦æ¡vªíÀY
+		MatrixNode* bCol = b.headnode->right; // æ³¨æ„ï¼šB çš„è¡¨é ­ä¸²åˆ—åŒæ™‚ä¹Ÿæ˜¯ã€Œè¡Œã€è¡¨é ­
 
-		//³v¦æ¨«³X B ªº²Ä c ¦æ
+		//é€è¡Œèµ°è¨ª B çš„ç¬¬ c è¡Œ
 		for (int c = 0; c < bCols; c++) {
 			int sum = 0;
-			MatrixNode* aCurr = aRow->right; // A ²Ä r ¦C©¹¥k¨«
-			MatrixNode* bCurr = bCol->down;  // B ²Ä c ¦æ©¹¤U¨«
+			MatrixNode* aCurr = aRow->right; // A ç¬¬ r åˆ—å¾€å³èµ°
+			MatrixNode* bCurr = bCol->down;  // B ç¬¬ c è¡Œå¾€ä¸‹èµ°
 
-			//§ä aCurr->col == bCurr->row ªº¶µ¥Ø¬Û­¼²Ö¥[
+			//æ‰¾ aCurr->col == bCurr->row çš„é …ç›®ç›¸ä¹˜ç´¯åŠ 
 			while (aCurr != aRow && bCurr != bCol) {
 				if (aCurr->triple.col < bCurr->triple.row) {
 					aCurr = aCurr->right;
@@ -407,7 +407,7 @@ Matrix Matrix::operator*(const Matrix& b) const {
 				}
 			}
 
-			// ¦pªG²Ö¥[µ²ªG¤£¬° 0¡A¤~«Ø¥ß¸`ÂI¦ê¶i res
+			// å¦‚æœç´¯åŠ çµæœä¸ç‚º 0ï¼Œæ‰å»ºç«‹ç¯€é»ä¸²é€² res
 			if (sum != 0) {
 				Triple t = { r, c, sum };
 				last = last->right = new MatrixNode(false, &t);
@@ -415,14 +415,14 @@ Matrix Matrix::operator*(const Matrix& b) const {
 				total++;
 			}
 
-			bCol = bCol->next; // ²¾¨ì B ªº¤U¤@¦æªíÀY
+			bCol = bCol->next; // ç§»åˆ° B çš„ä¸‹ä¸€è¡Œè¡¨é ­
 		}
 
-		last->right = head[r]; // Ãö³¬ res ªº²Ä r ¦C
-		aRow = aRow->next;     // ²¾¨ì A ªº¤U¤@¦CªíÀY
+		last->right = head[r]; // é—œé–‰ res çš„ç¬¬ r åˆ—
+		aRow = aRow->next;     // ç§»åˆ° A çš„ä¸‹ä¸€åˆ—è¡¨é ­
 	}
 
-	// Ãö³¬©Ò¦³¦æ¦ê¦C¡A¦ê±µªíÀYÀô¡A§ó·sÁ`«D¹s¶µ¼Æ
+	// é—œé–‰æ‰€æœ‰è¡Œä¸²åˆ—ï¼Œä¸²æ¥è¡¨é ­ç’°ï¼Œæ›´æ–°ç¸½éé›¶é …æ•¸
 	for (int i = 0; i < bCols; i++) head[i]->next->down = head[i];
 	for (int i = 0; i < p - 1; i++) head[i]->next = head[i + 1];
 	head[p - 1]->next = res.headnode;
@@ -436,84 +436,84 @@ Matrix Matrix::operator*(const Matrix& b) const {
 int main(void) {
 	Matrix A, B, C;
 	int choice;
-	cout << "\n========= µ}²¨¯x°}´ú¸Õ =========\n";
-	cout << "1. ¿é¤J¯x°} A (operator>>)\n";
-	cout << "2. ¿é¤J¯x°} B (operator>>)\n";
-	cout << "3. ¿é¥X¯x°} A »P B (operator<<)\n";
-	cout << "4. ´ú¸Õ¥[ªk: C = A + B\n";
-	cout << "5. ´ú¸Õ´îªk: C = A - B\n";
-	cout << "6. ´ú¸Õ­¼ªk: C = A * B\n";
-	cout << "7. ´ú¸ÕÂà¸m: C = A.Transpose()\n";
-	cout << "8. ´ú¸Õ½Æ»s«Øºc¤l: Matrix D(A)\n";
-	cout << "9. ´ú¸Õ«ü¬£¹Bºâ¤l: B = A\n";
-	cout << "0. µ²§ôµ{¦¡\n";
+	cout << "\n========= ç¨€ç–çŸ©é™£æ¸¬è©¦ =========\n";
+	cout << "1. è¼¸å…¥çŸ©é™£ A (operator>>)\n";
+	cout << "2. è¼¸å…¥çŸ©é™£ B (operator>>)\n";
+	cout << "3. è¼¸å‡ºçŸ©é™£ A èˆ‡ B (operator<<)\n";
+	cout << "4. æ¸¬è©¦åŠ æ³•: C = A + B\n";
+	cout << "5. æ¸¬è©¦æ¸›æ³•: C = A - B\n";
+	cout << "6. æ¸¬è©¦ä¹˜æ³•: C = A * B\n";
+	cout << "7. æ¸¬è©¦è½‰ç½®: C = A.Transpose()\n";
+	cout << "8. æ¸¬è©¦è¤‡è£½å»ºæ§‹å­: Matrix D(A)\n";
+	cout << "9. æ¸¬è©¦æŒ‡æ´¾é‹ç®—å­: B = A\n";
+	cout << "0. çµæŸç¨‹å¼\n";
 	cout << "====================================\n";
 	while (true) {
-		cout << "½Ğ¿é¤J¿ï¶µ: ";
+		cout << "è«‹è¼¸å…¥é¸é …: ";
 		if (!(cin >> choice)) break;
 
 		if (choice == 0) {
-			cout << "µ{¦¡µ²§ô¡C\n";
+			cout << "ç¨‹å¼çµæŸã€‚\n";
 			break;
 		}
 
 		try {
 			switch (choice) {
 			case 1:
-				cout << "½Ğ¿é¤J¯x°} A (®æ¦¡: ¦C¼Æ ¦æ¼Æ «D¹s¶µ¼Æ¡A±µµÛ¨C¦æ¿é¤J row col val):\n";
+				cout << "è«‹è¼¸å…¥çŸ©é™£ A (æ ¼å¼: åˆ—æ•¸ è¡Œæ•¸ éé›¶é …æ•¸ï¼Œæ¥è‘—æ¯è¡Œè¼¸å…¥ row col val):\n";
 				cin >> A;
-				cout << "¯x°} A Åª¨ú§¹¦¨¡G\n" << A;
+				cout << "çŸ©é™£ A è®€å–å®Œæˆï¼š\n" << A;
 				break;
 
 			case 2:
-				cout << "½Ğ¿é¤J¯x°} B (®æ¦¡: ¦C¼Æ ¦æ¼Æ «D¹s¶µ¼Æ¡A±µµÛ¨C¦æ¿é¤J row col val):\n";
+				cout << "è«‹è¼¸å…¥çŸ©é™£ B (æ ¼å¼: åˆ—æ•¸ è¡Œæ•¸ éé›¶é …æ•¸ï¼Œæ¥è‘—æ¯è¡Œè¼¸å…¥ row col val):\n";
 				cin >> B;
-				cout << "¯x°} B Åª¨ú§¹¦¨¡G\n" << B;
+				cout << "çŸ©é™£ B è®€å–å®Œæˆï¼š\n" << B;
 				break;
 
 			case 3:
-				cout << "--- ¯x°} A ---\n" << A;
-				cout << "--- ¯x°} B ---\n" << B;
+				cout << "--- çŸ©é™£ A ---\n" << A;
+				cout << "--- çŸ©é™£ B ---\n" << B;
 				break;
 
 			case 4:
 				C = A + B;
-				cout << "--- A + B ªºµ²ªG ---\n" << C;
+				cout << "--- A + B çš„çµæœ ---\n" << C;
 				break;
 
 			case 5:
 				C = A - B;
-				cout << "--- A - B ªºµ²ªG ---\n" << C;
+				cout << "--- A - B çš„çµæœ ---\n" << C;
 				break;
 
 			case 6:
 				C = A * B;
-				cout << "--- A * B ªºµ²ªG ---\n" << C;
+				cout << "--- A * B çš„çµæœ ---\n" << C;
 				break;
 
 			case 7:
 				C = A.Transpose();
-				cout << "--- A ªºÂà¸m¯x°} ---\n" << C;
+				cout << "--- A çš„è½‰ç½®çŸ©é™£ ---\n" << C;
 				break;
 
 			case 8: {
-				Matrix D(A); // ©I¥s½Æ»s«Øºc¤l
-				cout << "--- ½Æ»s«Øºc Matrix D(A) ---\n" << D;
+				Matrix D(A); // å‘¼å«è¤‡è£½å»ºæ§‹å­
+				cout << "--- è¤‡è£½å»ºæ§‹ Matrix D(A) ---\n" << D;
 				break;
 			}
 
 			case 9:
-				B = A; // ©I¥s«ü¬£¹Bºâ¤l
-				cout << "¤w°õ¦æ B = A¡A²{¦bªº B ¬°¡G\n" << B;
+				B = A; // å‘¼å«æŒ‡æ´¾é‹ç®—å­
+				cout << "å·²åŸ·è¡Œ B = Aï¼Œç¾åœ¨çš„ B ç‚ºï¼š\n" << B;
 				break;
 
 			default:
-				cout << "µL®Äªº¿ï¶µ¡A½Ğ­«·s¿é¤J¡I\n";
+				cout << "ç„¡æ•ˆçš„é¸é …ï¼Œè«‹é‡æ–°è¼¸å…¥ï¼\n";
 				break;
 			}
 		}
 		catch (const char* msg) {
-			cout << "µo¥Í¿ù»~¡G" << msg;
+			cout << "ç™¼ç”ŸéŒ¯èª¤ï¼š" << msg;
 		}
 		cout << "====================================\n";
 	}
