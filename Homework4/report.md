@@ -61,8 +61,8 @@ GPU使用率,CPU使用率，處理序記憶體如下圖:
 
 ##### 編譯與執行指令
 ```shell
-$ g++ Matrix.cpp -std=c++17 -o Matrix.exe
-$ .\Matrix.exe
+g++ Matrix.cpp -std=c++17 -o Matrix.exe
+.\Matrix.exe
 ```
 ---
 ##### 結論與心得
