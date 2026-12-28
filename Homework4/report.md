@@ -95,31 +95,37 @@ struct Triple { int row, col, value; };
 - 解構子 `~Matrix()`：
 -  1.利用環狀列串列特性，將 `headnode` 與每一列整串透過 `right` 欄位接回靜態 `av` 串列前端。
 -  2.不需逐一走訪每個非零元素，僅需走訪表頭節點即可完成整張矩陣的節點歸還，最後將 `headnode` 設為 `0`。
+  
 -複製建構子`Matrix(const Matrix& a)`：
 - 1.先製作 **輔助函式** `Copy(const Matrix& b)`：依 `b` 的結構重新配置全新的 `MatrixNode` 節點，逐列走訪 `b` 並同步建立列串列與行串列，確保複製後的物件擁有獨立記憶體，避免修改互相干擾或解構時重複釋放。
 - 2.再把 `headnode` 設為 `nullptr`，在複製建構子中呼叫 `Copy(a)` 即可完成。
 ---
 ### 5. 多載運算子: 
 - 輸入 `operator>>`：
--  1.先讀入矩陣維度 s.row、s.col 與非零項數 s.value，取 $p = \max(s.\text{row}, s.\text{col})$ 建立總標頭與 p 個列/行表頭節點。
--  2.逐筆讀取結構`Triple`並判斷換列時機（t.row > currentRow），以 last->right 串進列串列，同時透過 head[t.col]->next 串進行串列。
--  3.最後關閉最後一列與所有行串列，並將 head[0..p-1] 與 matrix.headnode 串成環狀表頭鏈後釋放暫存指標陣列 head。
+-    1.先讀入矩陣維度 s.row、s.col 與非零項數 s.value，取 $p = \max(s.\text{row}, s.\text{col})$ 建立總標頭與 p 個列/行表頭節點。
+-    2.逐筆讀取結構`Triple`並判斷換列時機（t.row > currentRow），以 last->right 串進列串列，同時透過 head[t.col]->next 串進行串列。
+-    3.最後關閉最後一列與所有行串列，並將 head[0..p-1] 與 matrix.headnode 串成環狀表頭鏈後釋放暫存指標陣列 head。
+  
 - 輸出 `operator<<`：
--  1.若 `headnode == nullptr` 則輸出 (`空稀疏矩陣`)。
--  2.採完整二維矩陣表格格式輸出：逐列掃描 `r = 0..rows-1` 與 `c = 0..cols-1`，若當前節點行號等於 `c` 則輸出 `curr->triple.value` 並右移一格，否則輸出 `0`，以 `\t` 對齊。
+-    1.若 `headnode == nullptr` 則輸出 (`空稀疏矩陣`)。
+-    2.採完整二維矩陣表格格式輸出：逐列掃描 `r = 0..rows-1` 與 `c = 0..cols-1`，若當前節點行號等於 `c` 則輸出 `curr->triple.value` 並右移一格，否則輸出 `0`，以 `\t` 對齊。
+  
 - 指派運算子 `operator=`：
--  1.先以 `if (this == &b) return *this;` 防止自我指派（`a = a`）。
--  2.呼叫 `this->~Matrix()` 清空原本的舊節點後，再呼叫 `Copy(b)` 進行深層複製並回傳 `*this`。
+-    1.先以 `if (this == &b) return *this;` 防止自我指派（`a = a`）。
+-    2.呼叫 `this->~Matrix()` 清空原本的舊節點後，再呼叫 `Copy(b)` 進行深層複製並回傳 `*this`。
+  
 - 加法運算子和減法運算子(`operator+`/`operator-`):
--  1.因 `operator+` 與 `operator-` 邏輯相似所以撰寫`AddorSub(b, sign)`（sign = 1 為加、-1 為減）可減少程式碼。
--  2.若兩矩陣列數或行數不同，透過 throw "陣列大小不符\n"; 拋出例外。
--  3.逐列使用雙指標 `a`、`b` 往右走，當任一邊走回表頭時，將其暫時行號視為 `cols`（必大於大於 `aCol` 和 `bCol`），僅用單一 `while (a != aRow || b != bRow)` 迴圈即可完成合併。
--  4.當兩者行號相同時計算 `a + sign * b`，僅在結果 `val != 0` 時才建立新節點並累加 `total`，最後寫回 `res.headnode->triple.value`。
+-    1.因 `operator+` 與 `operator-` 邏輯相似所以撰寫`AddorSub(b, sign)`（sign = 1 為加、-1 為減）可減少程式碼。
+-    2.若兩矩陣列數或行數不同，透過 throw "陣列大小不符\n"; 拋出例外。
+-    3.逐列使用雙指標 `a`、`b` 往右走，當任一邊走回表頭時，將其暫時行號視為 `cols`（必大於大於 `aCol` 和 `bCol`），僅用單一 `while (a != aRow || b != bRow)` 迴圈即可完成合併。
+-    4.當兩者行號相同時計算 `a + sign * b`，僅在結果 `val != 0` 時才建立新節點並累加 `total`，最後寫回 `res.headnode->triple.value`。
+  
 - 乘法 `operator*`:
--  1.確認 `aCols == bRows`，否則拋出例外 `throw "矩陣維度不符，無法相乘\n";`。
--  2.外層固定 `A` 的第 `r` 列（`aRow`），內層依序走訪 `B` 的第 `c` 行（`bCol`）。
--  3.橫列可往右走、直行可往下走，同時以 `aCurr->right` 往右與 `bCurr->down` 往下掃描，當 `aCurr->triple.col == bCurr->triple.row` 時相乘累加至 `sum`。
--  4.僅在 `sum != 0` 時建立節點並同步串進 `res` 的列串列與行串列。
+-    1.確認 `aCols == bRows`，否則拋出例外 `throw "矩陣維度不符，無法相乘\n";`。
+-    2.外層固定 `A` 的第 `r` 列（`aRow`），內層依序走訪 `B` 的第 `c` 行（`bCol`）。
+-    3.橫列可往右走、直行可往下走，同時以 `aCurr->right` 往右與 `bCurr->down` 往下掃描，當 `aCurr->triple.col == bCurr->triple.row` 時相乘累加至 `sum`。
+-    4.僅在 `sum != 0` 時建立節點並同步串進 `res` 的列串列與行串列。
+---
 ### 6. 轉置函式 Transpose():
 - **行列互換** ：建立新維度 `{ col, row, value }` 的結果矩陣 `res`。
 - **免排序線性轉置** ：逐行沿著 `*this` 的 `down` 指標走訪，遇到的節點原本即已依 `row` 由小到大排序；將 `row` 與 `col` 互換後，順序剛好對應 `res` 每一列所需的由小到大排列，直接串接即可完成轉置。
