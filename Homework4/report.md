@@ -46,7 +46,7 @@
 取用下圖執行結果的量測:
 <img width="1115" height="628" alt="image" src="https://github.com/user-attachments/assets/7ae9e5e7-e821-4478-bce3-63e247d96173" />
 GPU使用量如下圖:
-<img width="1918" height="1078" alt="image" src="https://github.com/user-attachments/assets/56f6c315-faf5-4ad5-839d-7375ed4d9d42" />
+<img width="1411" height="1075" alt="image" src="https://github.com/user-attachments/assets/2732732f-a96b-427b-858f-796acdcda3ba" />
 GPU使用率,CPU使用率，處理序記憶體如下圖:
 <img width="1859" height="278" alt="image" src="https://github.com/user-attachments/assets/46a7f937-03d7-4fa4-a99e-c4708346e396" />
 畫面格時間(FPS)如下圖:
