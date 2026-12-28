@@ -38,7 +38,7 @@ private:
 	void Copy(const Matrix& a);
 	Matrix AddorSub(const Matrix& b, int sign)const;
 public:
-	Matrix():headnode(nullptr) {}
+	Matrix():headnode(nullptr) {}//預設建構子
 	Matrix(const Matrix& a);//複製建構子
 	Matrix& operator=(const Matrix& b);
 	Matrix operator+(const Matrix& b) const;
@@ -129,7 +129,6 @@ Matrix Matrix::AddorSub(const Matrix& b, int sign)const {// 把加減法共用邏輯寫一
 	if (!headnode || !b.headnode) return res;
 	if (headnode->triple.row != b.headnode->triple.row || headnode->triple.col != b.headnode->triple.col) {
 		throw"陣列大小不符\n";
-		return res;
 	}
 
 	int rows = headnode->triple.row, cols = headnode->triple.col;
